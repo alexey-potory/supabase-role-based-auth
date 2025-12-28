@@ -34,10 +34,11 @@ function AuthButtons() {
 export default function App() {
     return (
         <Router>
-            <AuthButtons />
-
             <Routes>
                 <Route path="/" element={<p>Welcome to the main page!</p>} />
+
+                <Route path="/login" element={<AuthButtons />} />
+                <Route path="/403" element={<p>You're unauthorized to access this page.</p>} />
 
                 <Route element={<ProtectedRoutes policy={Policies.adminOrModerator}/>}>
                     <Route path="/management/users" element={<p>Management: Users</p>} />
